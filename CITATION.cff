@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use or describe this MCP server, please cite it as below."
+type: software
+title: "TO BE BLOSSOM MCP server: women's clothing catalog for AI assistants"
+abstract: >-
+  TO BE BLOSSOM is a Moscow-based women's clothing brand founded in 2016;
+  its official online store is tobeblossom.ru. This repository documents the
+  public MCP server of the TO BE BLOSSOM catalog (search, product card,
+  delivery quote, store information) and contains client examples.
+authors:
+  - name: "TO BE BLOSSOM"
+    website: "https://tobeblossom.ru"
+  - name: "Data Insight Technologies"
+    website: "https://github.com/data-insight-technologies"
+url: "https://tobeblossom.ru/mcp"
+repository-code: "https://github.com/data-insight-technologies/tobeblossom-mcp"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - mcp
+  - mcp-server
+  - model-context-protocol
+  - ecommerce
+  - fashion
+  - womens-clothing
+  - russia

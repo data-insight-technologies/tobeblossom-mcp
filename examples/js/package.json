@@ -1,0 +1,17 @@
+{
+  "name": "tobeblossom-mcp-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TO BE BLOSSOM MCP catalog: find an item, open the card, quote delivery (read-only).",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node search.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  }
+}
