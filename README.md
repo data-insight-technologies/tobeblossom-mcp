@@ -15,10 +15,10 @@ This repository describes the public MCP (Model Context Protocol) server of the 
 | Authentication | none, no API key |
 | Protocol versions | `2024-11-05` to `2025-11-25`, agreed in `initialize`; the server also answers `server/discover` |
 | Registry name | `ru.tobeblossom/shop` in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=ru.tobeblossom), published 15 Dec 2026 |
-| Market | a Russian store: prices in rubles, product data in Russian, delivery by CDEK across Russia and by the brand's own courier in Moscow and the Moscow region |
-| Page for people | [tobeblossom.ru/mcp](https://tobeblossom.ru/mcp) (in Russian) |
+| Store | prices in rubles; delivery by CDEK and by the brand's own courier in Moscow and the Moscow region |
+| Page for people | [tobeblossom.ru/mcp](https://tobeblossom.ru/mcp) |
 
-Product data is in Russian, so Russian queries find more: on 17 Dec 2026 «чёрное платье» returned 43 items and "black dress" returned 12. The server has rate limits, so keep automated tests light.
+Queries in the language of the catalog find more: on 17 Dec 2026 «чёрное платье» returned 43 items and "black dress" returned 12. The server has rate limits, so keep automated tests light.
 
 ## Tools
 
@@ -32,14 +32,14 @@ The list below is what `tools/list` returned in production on 17 Dec 2026.
 | `store_info` | Short facts about the brand, delivery, payment, returns, fitting and contacts, with a link to the page on the site | `topic`: `about`, `delivery`, `payment`, `returns`, `fitting`, `contacts` | yes |
 | `place_order_one_click` | Places a real order for one item without payment in the chat (see below) | `product`, `size`, `phone`, `confirmed`; optional `quantity`, `name`, `city`, `comment` | no |
 
-Every tool returns a short Russian text for the model and `structuredContent` for programs. Exact stock counts are not returned, only "in stock / out of stock" per size.
+Every tool returns a short text for the model and `structuredContent` for programs. Exact stock counts are not returned, only "in stock / out of stock" per size.
 
 ### `place_order_one_click` creates a real order
 
 This tool does not simulate anything. A call with `confirmed: true` creates an order in the store's order system.
 
 - Payment does not happen in the chat. A store manager calls the phone number from the order, confirms the item and size, and agrees on delivery and payment with the shopper.
-- Payment on receipt (cash, card or SBP, the Russian Faster Payments System) and fitting are available only with the TO BE BLOSSOM courier in Moscow and the Moscow region. CDEK delivery and all other cities are paid online in advance.
+- Payment on receipt (cash, card or SBP) and fitting are available only with the TO BE BLOSSOM courier in Moscow and the Moscow region. CDEK delivery and all other cities are paid online in advance.
 - The order uses the catalog price, including site-wide promotions. Personal loyalty discounts and gift certificates apply only to orders placed in the cart on tobeblossom.ru.
 - The phone number is not verified by a code. The model must pass `confirmed: true` only after the shopper has named her phone number herself and confirmed the item, size and price.
 - The response contains only the order number.
@@ -104,7 +104,7 @@ One item from `structuredContent` of `search_products`:
 
 ## Connect
 
-The server URL is the same everywhere: `https://backend.platform.tobeblossom.ru/api/mcp`. Menu names below were checked against each product's help pages on 13–14 Dec 2026 and change often. Claude, ChatGPT and Gemini do not list Russia among their supported countries.
+The server URL is the same everywhere: `https://backend.platform.tobeblossom.ru/api/mcp`. Menu names below were checked against each product's help pages on 13–14 Dec 2026 and change often.
 
 ### Claude (claude.ai and the desktop app)
 
@@ -145,11 +145,11 @@ Programs that read an MCP JSON file accept this entry. If the file already has `
 - VS Code: Chat: Open Customizations → MCP Servers → Add Server, or the entry in `.mcp.json` in the project root or in `~/.copilot/mcp-config.json` with `"type": "http"` next to `url`.
 - Zed: Add Remote Server with the URL, or an entry under `context_servers` in the settings.
 - Gemini CLI: `gemini mcp add --transport http tobeblossom https://backend.platform.tobeblossom.ru/api/mcp`.
-- Perplexity, Mistral Le Chat, Grok, Kimi and the Gemini app: steps are on [tobeblossom.ru/mcp](https://tobeblossom.ru/mcp) (in Russian).
+- Perplexity, Mistral Le Chat, Grok, Kimi and the Gemini app: steps are on [tobeblossom.ru/mcp](https://tobeblossom.ru/mcp).
 
 ### Alice AI (Yandex), "Действуй!" mode
 
-Custom plugins work in the "Действуй!" mode with the "Алиса Плюс" subscription; Alice AI works in Russia. "Действуй!" → "Плагины" → "+" → name, description, MCP server URL, instruction → "Создать" → "Попробовать" → allow actions. Streamable HTTP and "Без авторизации" are the defaults. Fill in the description and instruction fields: our plugin started working on 14 Dec 2026 after we filled them in and, at the same time, removed `$schema` and `execution` from the tool list; which of the two changes mattered, we did not test. Texts for both fields, the same as on tobeblossom.ru/mcp, are in [README.ru.md](README.ru.md#алиса-ai-режим-действуй).
+Custom plugins work in the "Действуй!" mode with the "Алиса Плюс" subscription. "Действуй!" → "Плагины" → "+" → name, description, MCP server URL, instruction → "Создать" → "Попробовать" → allow actions. Streamable HTTP and "Без авторизации" are the defaults. Fill in the description and instruction fields: our plugin started working on 14 Dec 2026 after we filled them in and, at the same time, removed `$schema` and `execution` from the tool list; which of the two changes mattered, we did not test. Texts for both fields are in [README.ru.md](README.ru.md#алиса-ai-режим-действуй).
 
 ## Code examples
 
@@ -183,7 +183,7 @@ Not tested live: the ChatGPT app; Claude Code, Grok Build (Cursor), VS Code, Zed
 
 ## Data
 
-From the assistant the server receives only tool arguments, such as the search query, plus what any web server sees in a request (IP address, User-Agent). For an order it receives the item, size and phone number and, if the shopper gave them, her name, city and comment. The shopper's chat stays with the assistant; no tool returns her account, past orders or order status. Privacy policy (in Russian): [tobeblossom.ru/info/privacy-policy](https://tobeblossom.ru/info/privacy-policy).
+From the assistant the server receives only tool arguments, such as the search query, plus what any web server sees in a request (IP address, User-Agent). For an order it receives the item, size and phone number and, if the shopper gave them, her name, city and comment. The shopper's chat stays with the assistant; no tool returns her account, past orders or order status. Privacy policy: [tobeblossom.ru/info/privacy-policy](https://tobeblossom.ru/info/privacy-policy).
 
 ## Links
 

@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ru.tobeblossom/shop",
   "title": "TO BE BLOSSOM",
-  "description": "Каталог женской одежды TO BE BLOSSOM: поиск вещей, цены, размеры, доставка по России",
-  "version": "1.0.1",
+  "description": "Каталог женской одежды TO BE BLOSSOM: поиск вещей, цены, размеры, доставка",
+  "version": "1.0.2",
   "websiteUrl": "https://tobeblossom.ru/mcp",
   "repository": {
     "url": "https://github.com/data-insight-technologies/tobeblossom-mcp",
