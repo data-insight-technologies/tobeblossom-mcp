@@ -10,6 +10,9 @@ abstract: >-
 authors:
   - name: "TO BE BLOSSOM"
     website: "https://tobeblossom.ru"
+  - family-names: "Karlyuk"
+    given-names: "Anatoly"
+    affiliation: "Data Insight Technologies"
   - name: "Data Insight Technologies"
     website: "https://github.com/data-insight-technologies"
 url: "https://tobeblossom.ru/mcp"

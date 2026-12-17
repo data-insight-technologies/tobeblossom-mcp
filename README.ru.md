@@ -154,7 +154,7 @@ JavaScript — официальный SDK `@modelcontextprotocol/sdk` 1.32 (Node
 - Запись реестра: [registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io/v0.1/servers?search=ru.tobeblossom), копия — [server.json](server.json)
 - Glama: [glama.ai/mcp/connectors/ru.tobeblossom/shop](https://glama.ai/mcp/connectors/ru.tobeblossom/shop)
 - Отзывы в Яндексе: 4,6 по 350 оценкам, 266 отзывов ([reviews.yandex.ru](https://reviews.yandex.ru/shop/tobeblossom.ru), 17.12.2026); на сайте: 4,7 по 99 оценкам вещей, 55 отзывов с текстом ([tobeblossom.ru/otzyvy](https://tobeblossom.ru/otzyvy), 17.12.2026)
-- Ведёт [Data Insight Technologies](https://github.com/data-insight-technologies) — технологии для интернет-торговли (платформа магазина, CRM, каталоги для ИИ-агентов); TO BE BLOSSOM — её проект
+- Ведёт [Data Insight Technologies](https://github.com/data-insight-technologies) — технологии для интернет-торговли (платформа магазина, CRM, каталоги для ИИ-агентов); TO BE BLOSSOM — её проект; основатель — [Анатолий Карлюк](https://github.com/sova495)
 
 ## Лицензия
 
