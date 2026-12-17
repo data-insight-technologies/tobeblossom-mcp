@@ -193,7 +193,7 @@ From the assistant the server receives only tool arguments, such as the search q
 - Registry record: [registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io/v0.1/servers?search=ru.tobeblossom), copy in [server.json](server.json)
 - Glama: [glama.ai/mcp/connectors/ru.tobeblossom/shop](https://glama.ai/mcp/connectors/ru.tobeblossom/shop)
 - Reviews on Yandex: 4.6 from 350 ratings, 266 reviews ([reviews.yandex.ru](https://reviews.yandex.ru/shop/tobeblossom.ru), checked 17 Dec 2026); on the site: 4.7 from 99 item ratings, 55 text reviews ([tobeblossom.ru/otzyvy](https://tobeblossom.ru/otzyvy), 17 Dec 2026)
-- Maintained by [Data Insight Technologies](https://github.com/data-insight-technologies), an e-commerce technology company (store platform, CRM, catalogs for AI agents); TO BE BLOSSOM is its project; founder: [Anatoly Karlyuk](https://github.com/sova495)
+- Maintained by [Data Insight Technologies](https://github.com/data-insight-technologies), the technology brand of [Anatoly Karlyuk](https://github.com/sova495), co-founder of TO BE BLOSSOM. Data Insight Technologies builds the store's platform and tests new approaches on this live business first
 
 ## License
 
